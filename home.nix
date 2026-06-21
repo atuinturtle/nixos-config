@@ -23,7 +23,8 @@
     docker
     docker-compose
     btrfs-progs
-    qbittorrent 
+    qbittorrent
+    wineWow64Packages.stable
     yt-dlp
     calibre
     neovim
