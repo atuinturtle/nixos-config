@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/mmakay/Downloads/bg/myphoneiscorrupted-v0.2.2-pc/**)",
+      "Read(//home/mmakay/**)",
+      "Read(//home/mmakay/.wine/**)"
+    ]
+  }
+}

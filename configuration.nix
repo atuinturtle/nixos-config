@@ -224,6 +224,7 @@
 
   # Hamachi VPN
   services.logmein-hamachi.enable = true;
+  services.flatpak.enable = true;
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
