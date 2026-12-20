@@ -9,32 +9,21 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }:
-    let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs {
-        inherit system;
-        config = { allowUnfree = true; };
-      };
-    in
+  outputs =
+    { nixpkgs, home-manager, ... }:
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        inherit system;
+        system = "x86_64-linux";
         modules = [
-          # Import your existing configuration
+          ./desktops/kde.nix
           ./configuration.nix
-
-	  # Enable Tailscale system service
-          {
-            services.tailscale.enable = true;
-          }
-
-          # Integrate home-manager
           home-manager.nixosModules.home-manager
           {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.users.mmakay = import ./home.nix;
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              users.mmakay = import ./home.nix;
+            };
           }
         ];
       };
